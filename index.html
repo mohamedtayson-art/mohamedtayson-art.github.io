@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dahshan Apps — كل التطبيقات في مكان واحد</title>
+<meta name="description" content="خمس تطبيقات مجانية من صنع محمد جهاد: دهشان نت، دهشان لود، دهشان قسط، دهشان ذكر، دهشان بلاير، ونسخة الويندوز من دهشان لود.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedtayson-art.github.io/">
+<meta property="og:title" content="Dahshan Apps — كل التطبيقات في مكان واحد">
+<meta property="og:description" content="خمس تطبيقات مجانية عملتها بنفسي: نت، لود، قسط، ذكر، بلاير، ونسخة الويندوز من لود.">
+<meta property="og:image" content="https://mohamedtayson-art.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071C47">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#071C47;
+    --navy-2:#0B2A66;
+    --orange:#F56C1B;
+    --orange-2:#E05C0E;
+    --cream:#F4F3EE;
+    --ink:#101B33;
+    --muted:#4C5A76;
+    --line:#EFE4D6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+    background:#FFF8F1;
+    color:var(--ink);
+    line-height:1.9;
+    -webkit-text-size-adjust:100%;
+  }
+  img{display:block;max-width:100%}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  /* ---------- header ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    border-top:6px solid var(--orange);
+    padding:26px 0 30px;
+    color:#fff;
+  }
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .dchip{
+    width:38px;height:38px;border-radius:11px;background:var(--orange);
+    color:#fff;font-weight:800;font-size:24px;line-height:38px;text-align:center;
+    font-family:"Cairo",Arial,sans-serif;flex:0 0 auto;
+  }
+  .word{font-weight:800;font-size:19px;letter-spacing:.2px}
+  .word em{font-style:normal;color:var(--orange)}
+  .hero h1{
+    font-size:clamp(21px,5.4vw,30px);
+    line-height:1.65;
+    margin:0 0 10px;
+    font-weight:800;
+    color:#fff;
+  }
+  .hero .sub{margin:0;color:#E9EDF7;font-size:15px;font-weight:400}
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:16px;margin:22px 0 0}
+  @media (min-width:820px){
+    .wrap{max-width:920px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:18px 18px 16px;
+    box-shadow:0 10px 26px rgba(7,28,71,.07);
+    display:flex;flex-direction:column;
+  }
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .icon{width:64px;height:64px;border-radius:16px;flex:0 0 auto}
+  .titles{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .titles h2{
+    margin:0;font-size:19px;font-weight:800;color:var(--navy);
+    line-height:1.35;letter-spacing:.1px;
+  }
+  .badge{
+    align-self:flex-start;
+    background:var(--cream);color:var(--navy);
+    font-size:12px;font-weight:600;line-height:1.6;
+    padding:1px 10px;border-radius:999px;border:1px solid var(--line);
+  }
+  .badge--win{background:var(--navy);color:#fff;border-color:var(--navy)}
+  ul.feats{list-style:none;margin:0 0 16px;padding:0}
+  ul.feats li{
+    position:relative;padding:0 18px 0 0;margin:0 0 8px;
+    font-size:15px;line-height:1.9;color:#1B2540;
+  }
+  ul.feats li:last-child{margin-bottom:0}
+  ul.feats li::before{
+    content:"";position:absolute;right:0;top:13px;
+    width:8px;height:8px;border-radius:50%;background:var(--orange);
+  }
+  .btn{
+    margin-top:auto;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--orange);color:#fff;text-decoration:none;
+    font-weight:800;font-size:16px;line-height:1;
+    padding:16px 18px;border-radius:14px;
+    box-shadow:0 6px 16px rgba(245,108,27,.28);
+  }
+  .btn:hover,.btn:focus{background:var(--orange-2)}
+  .btn svg{width:19px;height:19px;flex:0 0 auto}
+  .btn--navy{background:var(--navy);box-shadow:0 6px 16px rgba(7,28,71,.25)}
+  .btn--navy:hover,.btn--navy:focus{background:var(--navy-2)}
+  .small{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.8}
+  /* ---------- windows section ---------- */
+  .winwrap{margin:22px 0 0}
+  .sechead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .sechead span{font-size:14px;font-weight:600;color:var(--muted)}
+  .sechead::after{content:"";flex:1;height:1px;background:var(--line)}
+  .hint{
+    margin:20px 0 0;padding:14px 16px;border-radius:16px;
+    background:var(--cream);border:1px solid var(--line);
+    font-size:13.5px;color:#2A3550;line-height:1.9;
+  }
+  footer{margin:26px 0 34px;text-align:center}
+  footer .gh{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--navy);font-weight:800;font-size:15px;text-decoration:none;
+    border-bottom:2px solid var(--orange);padding-bottom:2px;
+  }
+  footer .who{margin:14px 0 0;font-size:13px;color:var(--muted)}
+  footer .who a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dchip">D</span><span class="word">Dahshan <em>Apps</em></span></div>
+    <h1>خمس تطبيقات عملتها بنفسي، وكلها مجانية</h1>
+    <p class="sub">اختار اللي يناسبك وحمّله من هنا. كل زر بيجيب آخر إصدار لوحده.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <article class="card">
+      <div class="head">
+        <img class="icon" src="icons/net.png" alt="Dahshan Net" width="64" height="64" loading="lazy">
+        <div class="titles"><h2>Dahshan Net</h2><span class="badge">أندرويد</span></div>
+      </div>
+      <ul class="feats">
+        <li>تشوف كل جهاز على الواي فاي، وتعرف الجديد اللي دخل الشبكة</li>
+        <li>توقف أي جهاز، وتضيف جهاز بالـ IP والـ MAC</li>
+        <li>تشخيص تلقائي بيظبط نفسه على الراوتر: وي، فودافون، اتصالات، أورنج، TP-Link</li>
+      </ul>
+      <a class="btn" href="https://github.com/mohamedtayson-art/Dahshan-Router/releases/latest" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تحميل APK
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <img class="icon" src="icons/load.png" alt="Dahshan Load" width="64" height="64" loading="lazy">
+        <div class="titles"><h2>Dahshan Load</h2><span class="badge">أندرويد</span></div>
+      </div>
+      <ul class="feats">
+        <li>تحميل من يوتيوب وفيسبوك وإكس وأي رابط مباشر</li>
+        <li>أكتر من ملف في نفس الوقت، وتحديد سرعة التحميل</li>
+        <li>تحميل جزء من الفيديو، وتورنت، ومتصفح جوه التطبيق</li>
+      </ul>
+      <a class="btn" href="https://github.com/mohamedtayson-art/Dahshan-Downloader/releases/latest" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تحميل APK
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <img class="icon" src="icons/qest.png" alt="Dahshan Qest" width="64" height="64" loading="lazy">
+        <div class="titles"><h2>Dahshan Qest</h2><span class="badge">أندرويد</span></div>
+      </div>
+      <ul class="feats">
+        <li>أقساطك ومصاريفك في مكان واحد</li>
+        <li>تنبيه قبل الميعاد بعدد الأيام اللي تحدده</li>
+        <li>اختصار على الشاشة الرئيسية، وأربع ثيمات تختار منها</li>
+      </ul>
+      <a class="btn" href="https://github.com/mohamedtayson-art/dahshan-installments/releases/latest" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تحميل APK
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <img class="icon" src="icons/zikr.png" alt="Dahshan Zikr" width="64" height="64" loading="lazy">
+        <div class="titles"><h2>Dahshan Zikr</h2><span class="badge">أندرويد</span></div>
+      </div>
+      <ul class="feats">
+        <li>دعاء اليوم، وجزء من القرآن، وحديث كل يوم</li>
+        <li>مسبحة، ومتابعة ختمة القرآن</li>
+        <li>أذان بشاشة كاملة، حتى والموبايل مقفول</li>
+      </ul>
+      <a class="btn" href="https://github.com/mohamedtayson-art/Dahshan-Zikr/releases/latest" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تحميل APK
+      </a>
+    </article>
+
+    <article class="card">
+      <div class="head">
+        <img class="icon" src="icons/player.png" alt="Dahshan Player" width="64" height="64" loading="lazy">
+        <div class="titles"><h2>Dahshan Player</h2><span class="badge">أندرويد</span></div>
+      </div>
+      <ul class="feats">
+        <li>بيشغّل أي فيديو أو صوت الجهاز بيدعمه</li>
+        <li>روابط M3U و Xtream، وقنواتك مجمّعة وبالبحث</li>
+        <li>التحميلات اللي بتخلص في Dahshan Load بتفتح فيه على طول</li>
+      </ul>
+      <a class="btn" href="https://github.com/mohamedtayson-art/Dahshan-Player-Downloads/releases/latest" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تحميل APK
+      </a>
+    </article>
+
+  </div>
+
+  <section class="winwrap">
+    <div class="sechead"><span>للويندوز</span></div>
+    <article class="card">
+      <div class="head">
+        <img class="icon" src="icons/load.png" alt="Dahshan Load for Windows" width="64" height="64" loading="lazy">
+        <div class="titles"><h2>Dahshan Load for Windows</h2><span class="badge badge--win">Windows</span></div>
+      </div>
+      <ul class="feats">
+        <li>برنامج تحميل للويندوز على طريقة IDM، بيشتغل على ويندوز 7 و 8 و 10 و 11</li>
+        <li>إضافة للمتصفح (كروم وفايرفوكس وإيدج) بتحط زر تحميل على أي فيديو شغال</li>
+        <li>تورنت، وتحميل جزء من الفيديو، وأيقونة جنب الساعة</li>
+      </ul>
+      <a class="btn btn--navy" href="https://github.com/mohamedtayson-art/Dahshan-Load-Windows-Downloads/releases/latest" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        تحميل نسخة الويندوز
+      </a>
+      <p class="small">جوه صفحة الإصدار هتلاقي ملف Setup-DahshanLoad.exe (بينصّب البرنامج وإضافة المتصفح) وملف DahshanLoad.exe لو عايز تشغّله من غير تثبيت.</p>
+    </article>
+  </section>
+
+  <p class="hint">لو الأندرويد سأل وقت التثبيت، اسمح للمتصفح أو مدير الملفات إنه يثبّت تطبيقات من مصادر غير معروفة، وبعدها افتح الملف واضغط تثبيت. التحديثات بتتثبّت فوق النسخة القديمة.</p>
+
+  <footer>
+    <a class="gh" href="https://github.com/mohamedtayson-art" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></svg>
+      كل التطبيقات على جت هب
+    </a>
+    <p class="who">من صنع محمد جهاد · للأسئلة والاقتراحات: <a href="mailto:MohamedGihad@proton.me">MohamedGihad@proton.me</a></p>
+  </footer>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mohamed Gihad · Dahshan Apps</title>
+<meta name="description" content="Mohamed Gihad builds Dahshan apps for Android and Windows. Free, direct downloads.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/logo.png">
+<link rel="stylesheet" href="../fonts/noto.css">
+<style>
+  :root{
+    --ink:#12100E; --body:#4A4640; --muted:#8A8479;
+    --paper:#FFFFFF; --soft:#F6F4F1; --line:#EAE6E0;
+    --accent:#FF6B2C; --accent2:#FFB27A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.85;
+    -webkit-font-smoothing:antialiased;padding-bottom:36px;overflow-x:hidden}
+  .lat{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:600px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:600px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:9px}
+  .bar img{width:23px;height:23px;border-radius:6px}
+  .bar b{font-family:system-ui,"Segoe UI",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#2A2622}
+  .bar .btn{margin-inline-start:auto;padding:8px 14px;font-size:11.5px}
+
+  /* ---------- dazzling buttons ---------- */
+  .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+    background:linear-gradient(135deg,#FFC79E 0%,#FF8A3D 45%,#FF5E1F 100%);color:#1A0B02;
+    font-size:13px;font-weight:800;border-radius:999px;padding:12px 20px;
+    box-shadow:0 10px 24px rgba(255,107,44,.32),inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .18s cubic-bezier(.22,.61,.36,1),box-shadow .18s ease;
+    animation:glowPulse 3.4s ease-in-out infinite}
+  .btn::after{content:"";position:absolute;top:-20%;left:-70%;width:45%;height:140%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+    transform:skewX(-18deg);animation:shine 5s ease-in-out infinite;pointer-events:none}
+  .btn:active{transform:translateY(2px) scale(.985);box-shadow:0 4px 12px rgba(255,107,44,.4)}
+  .btn.ghost{background:#fff;color:#26221E;border:1px solid var(--line);box-shadow:0 6px 16px rgba(20,16,12,.06);animation:none}
+  .btn.ghost::after{display:none}
+  @keyframes shine{0%,58%{left:-70%}78%,100%{left:130%}}
+  @keyframes glowPulse{0%,100%{box-shadow:0 10px 22px rgba(255,107,44,.28),inset 0 1px 0 rgba(255,255,255,.6)}
+    50%{box-shadow:0 14px 32px rgba(255,107,44,.48),inset 0 1px 0 rgba(255,255,255,.7)}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:30px 0 26px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-120px -40px auto;height:340px;pointer-events:none;
+    background:radial-gradient(40% 55% at 18% 22%, rgba(255,138,61,.34), rgba(255,138,61,0) 70%),
+               radial-gradient(38% 50% at 82% 8%, rgba(76,141,255,.24), rgba(76,141,255,0) 70%),
+               radial-gradient(45% 60% at 55% 0%, rgba(124,107,255,.20), rgba(124,107,255,0) 70%);
+    filter:blur(6px);animation:wash 12s ease-in-out infinite}
+  @keyframes wash{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(10px) scale(1.05)}}
+  .hero-in{position:relative;text-align:center}
+  .avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 16px;
+    box-shadow:0 14px 30px rgba(20,16,12,.18),0 0 0 4px #fff,0 0 0 5px var(--line);
+    animation:float 6.5s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  h1{font-family:system-ui,"Segoe UI",Roboto,sans-serif;font-size:34px;line-height:1.15;letter-spacing:-1px;font-weight:800}
+  .lead{max-width:29ch;margin:12px auto 0;font-size:15px;color:var(--body)}
+  .lead b{color:var(--ink)}
+  .hero .btn{margin-top:20px}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+  .stat{text-align:center;padding:14px 6px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+  .stat b{display:block;font-family:system-ui,"Segoe UI",sans-serif;font-size:23px;font-weight:800;letter-spacing:-.6px;
+    background:linear-gradient(135deg,#FF6B2C,#B9531E);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:11px;color:var(--muted)}
+
+  /* ---------- section ---------- */
+  .sec{margin-top:34px}
+  .sec h2{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--muted);margin-bottom:14px;
+    display:flex;align-items:center;gap:10px}
+  .sec h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  /* ---------- app cards with device frame ---------- */
+  .apps{display:flex;flex-direction:column;gap:12px}
+  .app{display:flex;align-items:center;gap:15px;text-decoration:none;color:inherit;padding:14px;
+    border-radius:22px;background:#fff;border:1px solid var(--line);
+    box-shadow:0 10px 26px rgba(20,16,12,.06);
+    transition:transform .22s cubic-bezier(.22,.61,.36,1),box-shadow .22s ease,border-color .22s ease}
+  .app:hover,.app:active{transform:translateY(-3px);box-shadow:0 20px 40px rgba(20,16,12,.12);border-color:#DCD6CD}
+  .dev{position:relative;flex:0 0 82px;width:82px;height:146px;border-radius:18px;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,var(--t1),var(--t2));box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  .dev::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);
+    width:26px;height:3px;border-radius:2px;background:rgba(0,0,0,.14)}
+  .dev img{width:46px;height:46px;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,.22);
+    animation:float 7s ease-in-out infinite}
+  .app:nth-child(2n) .dev img{animation-delay:-2.4s}
+  .app:nth-child(3n) .dev img{animation-delay:-4.2s}
+  .app .t{flex:1;min-width:0}
+  .app .n{font-family:system-ui,"Segoe UI",sans-serif;font-size:15.5px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
+  .app .d{font-size:12.5px;line-height:1.75;color:var(--body);margin-top:3px}
+  .app .row{display:flex;align-items:center;gap:8px;margin-top:9px}
+  .app .p{font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .app .dl{position:relative;overflow:hidden;font-size:11.5px;font-weight:800;color:#1A0B02;
+    background:linear-gradient(135deg,var(--t1),var(--t2));border-radius:999px;padding:5px 12px;
+    box-shadow:0 6px 14px rgba(20,16,12,.10)}
+  .app .dl::after{content:"";position:absolute;top:-20%;left:-70%;width:50%;height:140%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);
+    transform:skewX(-18deg);animation:shine 5.4s ease-in-out infinite}
+
+  /* ---------- video ---------- */
+  .video{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line);
+    background:radial-gradient(60% 90% at 78% 6%, rgba(255,138,61,.55), rgba(255,138,61,0) 62%),
+      radial-gradient(70% 80% at 10% 100%, rgba(76,141,255,.45), rgba(76,141,255,0) 62%),
+      linear-gradient(150deg,#FFF3EA,#EEF3FF);
+    box-shadow:0 14px 32px rgba(20,16,12,.08)}
+  .video .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .video .pl span{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 26px rgba(20,16,12,.18);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 12px 26px rgba(20,16,12,.18),0 0 0 0 rgba(255,107,44,.35)}
+    50%{box-shadow:0 12px 26px rgba(20,16,12,.18),0 0 0 16px rgba(255,107,44,0)}}
+  .video .pl svg{width:18px;height:18px;fill:#FF6B2C;margin-inline-start:3px}
+  .video .cp{position:absolute;inset-inline:0;bottom:0;padding:12px 14px;display:flex;align-items:center;
+    justify-content:space-between;gap:8px;background:linear-gradient(0deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
+  .video .cp b{font-size:12px;font-weight:700;color:#2A2622}
+  .video .cp i{font-style:normal;font-size:10px;font-weight:800;color:#B9531E;background:#fff;
+    border:1px solid #F3D8C7;border-radius:999px;padding:2px 8px}
+
+  /* ---------- links ---------- */
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .link{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit;padding:13px 14px;
+    border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px rgba(20,16,12,.05);
+    transition:transform .2s ease,box-shadow .2s ease}
+  .link:active{transform:translateY(-2px);box-shadow:0 14px 26px rgba(20,16,12,.10)}
+  .link b{font-size:13px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .link small{font-family:system-ui,"Segoe UI",sans-serif;font-size:10.5px;color:var(--muted);
+    direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* ---------- qr ---------- */
+  .qrs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .qr{background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 9px 11px;text-align:center;
+    box-shadow:0 10px 24px rgba(20,16,12,.07);transition:transform .2s ease}
+  .qr:active{transform:translateY(-2px)}
+  .qr img{width:100%;height:auto;display:block;border-radius:4px;image-rendering:pixelated}
+  .qr b{display:block;margin-top:8px;font-size:10.5px;font-weight:700;color:#2A2622}
+
+  footer{margin-top:30px;text-align:center;font-size:11px;color:var(--muted)}
+  footer .lat{direction:ltr;display:inline-block}
+
+  .reveal .app,.reveal .link,.reveal .qr,.reveal .stat{
+    opacity:0;transform:translateY(14px);
+    transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1),
+      box-shadow .22s ease,border-color .22s ease}
+  .reveal.in .app,.reveal.in .link,.reveal.in .qr,.reveal.in .stat{opacity:1;transform:none}
+  .reveal.in .app:nth-child(1){transition-delay:.04s}
+  .reveal.in .app:nth-child(2){transition-delay:.09s}
+  .reveal.in .app:nth-child(3){transition-delay:.14s}
+  .reveal.in .app:nth-child(4){transition-delay:.19s}
+  .reveal.in .app:nth-child(5){transition-delay:.24s}
+  .reveal.in .app:nth-child(6){transition-delay:.29s}
+  .reveal.in .link:nth-child(1){transition-delay:.04s}
+  .reveal.in .link:nth-child(2){transition-delay:.09s}
+  .reveal.in .link:nth-child(3){transition-delay:.14s}
+  .reveal.in .link:nth-child(4){transition-delay:.19s}
+  .reveal.in .qr:nth-child(1){transition-delay:.05s}
+  .reveal.in .qr:nth-child(2){transition-delay:.12s}
+  .reveal.in .qr:nth-child(3){transition-delay:.19s}
+  .reveal.in .stat:nth-child(1){transition-delay:.04s}
+  .reveal.in .stat:nth-child(2){transition-delay:.10s}
+  .reveal.in .stat:nth-child(3){transition-delay:.16s}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+  }
+
+  html.still .reveal, html.still .reveal .app, html.still .reveal .tile, html.still .reveal .link,
+  html.still .reveal .qr, html.still .reveal .stat{
+    opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <img src="../assets/logo.png" alt="">
+  <b>Dahshan Apps</b>
+  <a class="btn" href="#apps">تحميل</a>
+</div></div>
+
+<div class="wrap">
+
+  <header class="hero"><div class="hero-in">
+    <img class="avatar" src="../assets/me.jpg" alt="Mohamed Gihad">
+    <h1>Mohamed Gihad</h1>
+    <p class="lead">أبني تطبيقات <b class="lat">Dahshan</b> بنفسي، لحاجات بتقابلني كل يوم. كلها مجانية، وبتنزّلها مباشرة.</p>
+    <a class="btn" href="#apps">حمّل التطبيقات</a>
+  </div></header>
+
+  <section class="reveal">
+    <div class="stats">
+      <div class="stat"><b data-count="6">0</b><span>تطبيقات</span></div>
+      <div class="stat"><b data-count="2">0</b><span>منصّات</span></div>
+      <div class="stat"><b data-count="0">0</b><span>جنيه</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="apps">
+    <h2>التطبيقات</h2>
+    <div class="apps">
+      <a class="app reveal" style="--t1:#CFE0FF;--t2:#8FB6FF" href="https://github.com/mohamedtayson-art/Dahshan-Router/releases/latest" rel="noopener">
+        <span class="dev"><img src="../assets/icons/net.png" alt="Dahshan Net"></span>
+        <div class="t"><div class="n">Dahshan Net</div><div class="d">شوف الأجهزة على الواي فاي، وأوقف أي جهاز.</div>
+          <div class="row"><span class="p">Android</span><span class="dl">تحميل</span></div></div>
+      </a>
+      <a class="app reveal" style="--t1:#FFDCC6;--t2:#FFB27A" href="https://github.com/mohamedtayson-art/Dahshan-Downloader/releases/latest" rel="noopener">
+        <span class="dev"><img src="../assets/icons/load.png" alt="Dahshan Load"></span>
+        <div class="t"><div class="n">Dahshan Load</div><div class="d">تحميل من أي موقع، وأكتر من ملف في نفس الوقت.</div>
+          <div class="row"><span class="p">Android</span><span class="dl">تحميل</span></div></div>
+      </a>
+      <a class="app reveal" style="--t1:#CBF0F7;--t2:#7FD6E8" href="https://github.com/mohamedtayson-art/Dahshan-Load-Windows-Downloads/releases/latest" rel="noopener">
+        <span class="dev"><img src="../assets/icons/windows.png" alt="Dahshan Load for Windows"></span>
+        <div class="t"><div class="n">Dahshan Load for Windows</div><div class="d">تحميل على طريقة IDM، مع إضافة للمتصفح.</div>
+          <div class="row"><span class="p">Windows</span><span class="dl">تحميل</span></div></div>
+      </a>
+      <a class="app reveal" style="--t1:#DCD8FF;--t2:#A99BFF" href="https://github.com/mohamedtayson-art/dahshan-installments/releases/latest" rel="noopener">
+        <span class="dev"><img src="../assets/icons/qest.png" alt="Dahshan Qest"></span>
+        <div class="t"><div class="n">Dahshan Qest</div><div class="d">أقساطك ومصاريفك، وتنبيه قبل الميعاد.</div>
+          <div class="row"><span class="p">Android</span><span class="dl">تحميل</span></div></div>
+      </a>
+      <a class="app reveal" style="--t1:#F6E4BF;--t2:#E7C070" href="https://github.com/mohamedtayson-art/Dahshan-Zikr/releases/latest" rel="noopener">
+        <span class="dev"><img src="../assets/icons/zikr.png" alt="Dahshan Zikr"></span>
+        <div class="t"><div class="n">Dahshan Zikr</div><div class="d">دعاء وورد ومسبحة وأذان بشاشة كاملة.</div>
+          <div class="row"><span class="p">Android</span><span class="dl">تحميل</span></div></div>
+      </a>
+      <a class="app reveal" style="--t1:#FFD3DC;--t2:#FF9BB0" href="https://github.com/mohamedtayson-art/Dahshan-Player-Downloads/releases/latest" rel="noopener">
+        <span class="dev"><img src="../assets/icons/player.png" alt="Dahshan Player"></span>
+        <div class="t"><div class="n">Dahshan Player</div><div class="d">مشغّل لكل الصيغ، مع روابط M3U و Xtream.</div>
+          <div class="row"><span class="p">Android</span><span class="dl">تحميل</span></div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>الفيديو</h2>
+    <!-- VIDEO SLOT: replace with <video class="video" controls muted playsinline poster="..." src="..."> -->
+    <div class="video">
+      <div class="pl"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+      <div class="cp"><b>جولة سريعة في تطبيقات Dahshan</b><i>قريبًا</i></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>الصفحات والتواصل</h2>
+    <div class="links">
+      <a class="link" href="https://www.facebook.com/people/Dahshan-App/61597246317533/" rel="noopener"><b>Dahshan Apps على Facebook</b><small>facebook.com</small></a>
+      <a class="link" href="https://github.com/mohamedtayson-art" rel="noopener"><b>حسابي على GitHub</b><small>github.com/mohamedtayson-art</small></a>
+      <a class="link" href="https://mohamedgehad.it-plus.site/" rel="noopener"><b>صفحة التحميل</b><small>mohamedgehad.it-plus.site</small></a>
+      <a class="link" href="mailto:MohamedGihad@proton.me"><b>للأسئلة والاقتراحات</b><small>MohamedGihad@proton.me</small></a>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>امسح وافتح</h2>
+    <div class="qrs">
+      <div class="qr"><img src="../qr/site.png" alt="QR للموقع"><b>الموقع</b></div>
+      <div class="qr"><img src="../qr/downloads.png" alt="QR لصفحة التحميل"><b>التحميل</b></div>
+      <div class="qr"><img src="../qr/facebook.png" alt="QR لصفحة Facebook"><b>Facebook</b></div>
+    </div>
+  </section>
+
+  <footer><span class="lat">© 2026 Mohamed Gihad</span></footer>
+</div>
+
+<script>
+(function(){
+  var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    || /(\?|&)still/.test(location.search);
+  if (/(\?|&)still/.test(location.search)) document.documentElement.classList.add('still');
+  var items = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: .12, rootMargin: '0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = target; return; }
+    var seen = false;
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting || seen) return;
+        seen = true; obs.disconnect();
+        var start = null, dur = 900;
+        function step(ts){
+          if (!start) start = ts;
+          var p = Math.min((ts - start) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, {threshold: .4});
+    obs.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

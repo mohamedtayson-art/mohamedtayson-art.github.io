@@ -209,7 +209,9 @@
   body{padding-bottom:86px}
   /* mail button (added 2026-12-18) */
   .link.mail{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
-  .link.mail b{display:flex;align-items:center;gap:8px;color:var(--accent)}
+  .link.mail .lb{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:13px;font-weight:700;line-height:1.5;text-decoration:none}
+  .link.mail .mails{display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.5;text-align:left}
+  .link.mail .mails a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
   .link.mail small{margin-inline-start:auto;text-align:end}
   .link.mail .env{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   /* keep the grid tidy after removing the old contact card */
@@ -296,7 +298,10 @@
       <a class="link" href="https://www.facebook.com/people/Dahshan-App/61597246317533/" rel="noopener"><b>Dahshan Apps على Facebook</b><small>facebook.com</small></a>
       <a class="link" href="https://github.com/mohamedtayson-art" rel="noopener"><b>حسابي على GitHub</b><small>github.com/mohamedtayson-art</small></a>
       <a class="link wide" href="https://mohamedgehad.it-plus.site/" rel="noopener"><b>صفحة التحميل</b><small>mohamedgehad.it-plus.site</small></a>
-      <a class="link mail" href="mailto:apps@dahshan.dpdns.org"><b><svg class="env" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.9 7.3 8.1 5.9 8.1-5.9"/></svg>اقتراحات ومشاكل</b><small>apps@dahshan.dpdns.org</small></a>
+      <div class="link mail">
+        <a class="lb" href="mailto:apps@dahshan.dpdns.org"><svg class="env" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.9 7.3 8.1 5.9 8.1-5.9"/></svg>اقتراحات ومشاكل</a>
+        <small class="mails"><a href="mailto:apps@dahshan.dpdns.org">apps@dahshan.dpdns.org</a><a href="mailto:support@dahshan.dpdns.org">support@dahshan.dpdns.org</a></small>
+      </div>
     </div>
   </section>
 

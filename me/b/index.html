@@ -212,6 +212,8 @@
   .link.mail b{display:flex;align-items:center;gap:8px;color:var(--accent)}
   .link.mail small{margin-inline-start:auto;text-align:end}
   .link.mail .env{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* keep the grid tidy after removing the old contact card */
+  .link.wide{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -293,8 +295,7 @@
     <div class="links">
       <a class="link" href="https://www.facebook.com/people/Dahshan-App/61597246317533/" rel="noopener"><b>Dahshan Apps على Facebook</b><small>facebook.com</small></a>
       <a class="link" href="https://github.com/mohamedtayson-art" rel="noopener"><b>حسابي على GitHub</b><small>github.com/mohamedtayson-art</small></a>
-      <a class="link" href="https://mohamedgehad.it-plus.site/" rel="noopener"><b>صفحة التحميل</b><small>mohamedgehad.it-plus.site</small></a>
-      <a class="link" href="mailto:MohamedGihad@proton.me"><b>للأسئلة والاقتراحات</b><small>MohamedGihad@proton.me</small></a>
+      <a class="link wide" href="https://mohamedgehad.it-plus.site/" rel="noopener"><b>صفحة التحميل</b><small>mohamedgehad.it-plus.site</small></a>
       <a class="link mail" href="mailto:apps@dahshan.dpdns.org"><b><svg class="env" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.9 7.3 8.1 5.9 8.1-5.9"/></svg>اقتراحات ومشاكل</b><small>apps@dahshan.dpdns.org</small></a>
     </div>
   </section>

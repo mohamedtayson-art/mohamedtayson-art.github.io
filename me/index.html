@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="c" data-root="">
 <head>
 <meta charset="utf-8">
+<script src="theme.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mohamed Gihad · Dahshan Apps</title>
 <meta name="description" content="Mohamed Gihad builds Dahshan apps for Android and Windows. Free, direct downloads.">
@@ -162,6 +163,30 @@
   html.still .reveal, html.still .reveal .app, html.still .reveal .tile, html.still .reveal .link,
   html.still .reveal .qr, html.still .reveal .stat{
     opacity:1!important;transform:none!important;transition:none!important;animation:none!important}
+
+  /* ---------- shared: theme switcher ---------- */
+  html{transition:opacity .17s ease}
+  html.switching{opacity:0}
+  .theme-switch{position:fixed;z-index:60;inset-inline:0;bottom:calc(10px + env(safe-area-inset-bottom));
+    margin-inline:auto;width:max-content;display:flex;align-items:center;gap:1px;padding:4px;border-radius:999px;
+    background:rgba(14,13,11,.90);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.34)}
+  .ts-label{font-size:9.5px;font-weight:700;color:rgba(255,255,255,.5);padding:0 4px 0 7px;letter-spacing:.03em}
+  .ts-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:rgba(255,255,255,.74);
+    font-family:"Noto Sans Arabic",system-ui,sans-serif;font-size:10.5px;font-weight:700;padding:5px 8px;border-radius:999px;
+    cursor:pointer;transition:background .18s ease,color .18s ease;line-height:1.4}
+  .ts-btn.is-on{background:#FBF3E7;color:#14100C}
+  .ts-btn:active{transform:scale(.97)}
+  .ts-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+  .d-a{background:#4C8DFF}.d-b{background:#FF9A55}.d-c{background:#FF5E1F}
+  /* ---------- shared: promo video ---------- */
+  .video video{width:100%;height:100%;object-fit:cover;display:block}
+  .playbtn{position:absolute;inset:0;margin:auto;width:58px;height:58px;border:0;border-radius:50%;background:#fff;
+    display:none;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:0 10px 26px rgba(0,0,0,.30);animation:pulse 2.5s ease-in-out infinite}
+  .playbtn svg{width:18px;height:18px;fill:#14100C;margin-inline-start:3px}
+  .video.paused .playbtn{display:flex}
+  body{padding-bottom:86px}
 </style>
 </head>
 <body>
@@ -233,7 +258,6 @@
     <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
   </button>
 </div>
-
 <section class="sec reveal">
   <h2>الصفحات والتواصل</h2>
   <div class="links">
@@ -256,27 +280,6 @@
 
 <script>
 (function(){
-  var v = document.getElementById('promo'), b = document.getElementById('playbtn');
-  if (v) {
-    var c = navigator.connection || {};
-    var frugal = c.saveData === true || /(^|-)2g$/.test(c.effectiveType || '');
-    function showPaused(){ document.querySelector('.video').classList.add('paused'); }
-    function hidePaused(){ document.querySelector('.video').classList.remove('paused'); }
-    if (frugal) { showPaused(); v.removeAttribute('autoplay'); }
-    else {
-      v.muted = true; v.setAttribute('muted','');
-      var p = v.play();
-      if (p && p.catch) p.catch(showPaused);
-      v.addEventListener('playing', hidePaused);
-      v.addEventListener('pause', showPaused);
-    }
-    if (b) b.addEventListener('click', function(){
-      hidePaused(); v.play(); });
-    document.addEventListener('visibilitychange', function(){
-      if (document.hidden) { try { v.pause(); } catch(e){} }
-      else if (!frugal) { try { v.play(); } catch(e){} }
-    });
-  }
   var reduce = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
     || /(\?|&)still/.test(location.search);
   if (/(\?|&)still/.test(location.search)) document.documentElement.classList.add('still');

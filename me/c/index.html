@@ -89,9 +89,8 @@
   .tile .nm{font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;font-weight:800;line-height:1.2;letter-spacing:-.3px}
   .tile .ds{font-size:11.5px;line-height:1.6;color:rgba(20,16,12,.72);margin-top:3px;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .tile .ar{position:absolute;inset-inline-start:11px;top:11px;width:26px;height:26px;border-radius:50%;
-    background:var(--ink);display:flex;align-items:center;justify-content:center}
-  .tile .ar svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .tile .dl{align-self:flex-start;margin-top:8px;font-size:10.5px;font-weight:800;color:var(--cream);
+    background:var(--ink);border-radius:999px;padding:3px 10px}
 
   /* ---------- video ---------- */
   .video{position:relative;margin:0 20px;border-radius:20px;overflow:hidden;aspect-ratio:16/9;border:2px solid var(--ink);
@@ -118,7 +117,7 @@
   .link:active{transform:translateY(-2px);box-shadow:0 8px 0 rgba(14,13,11,.16)}
   .link b{font-size:13.5px;font-weight:800}
   .link small{margin-inline-start:auto;font-family:system-ui,"Segoe UI",sans-serif;font-size:10.5px;color:var(--muted);
-    direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52%}
+    direction:ltr;text-align:right;white-space:nowrap}
   .link .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 8px}
 
   /* ---------- qr on ink ---------- */
@@ -195,32 +194,32 @@
     <a class="tile reveal" style="--c1:#BBD4FF;--c2:#6E9EFF" href="https://github.com/mohamedtayson-art/Dahshan-Router/releases/latest" rel="noopener">
       <span class="ic"><img src="../assets/icons/net.png" alt="Dahshan Net"></span>
       <div><div class="nm">Dahshan Net</div><div class="ds">شوف الأجهزة على الواي فاي، وأوقف أي جهاز.</div></div>
-      <span class="ar"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      <span class="dl">تحميل</span>
     </a>
     <a class="tile reveal" style="--c1:#FFD3B4;--c2:#FF9A55" href="https://github.com/mohamedtayson-art/Dahshan-Downloader/releases/latest" rel="noopener">
       <span class="ic"><img src="../assets/icons/load.png" alt="Dahshan Load"></span>
       <div><div class="nm">Dahshan Load</div><div class="ds">تحميل من أي موقع، وأكتر من ملف في نفس الوقت.</div></div>
-      <span class="ar"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      <span class="dl">تحميل</span>
     </a>
     <a class="tile reveal" style="--c1:#BEEBF5;--c2:#5FD0E8" href="https://github.com/mohamedtayson-art/Dahshan-Load-Windows-Downloads/releases/latest" rel="noopener">
       <span class="ic"><img src="../assets/icons/windows.png" alt="Dahshan Load for Windows"></span>
       <div><div class="nm">Dahshan Load for Windows</div><div class="ds">تحميل على طريقة IDM، مع إضافة للمتصفح.</div></div>
-      <span class="ar"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      <span class="dl">تحميل</span>
     </a>
     <a class="tile reveal" style="--c1:#D6CEFF;--c2:#9A86FF" href="https://github.com/mohamedtayson-art/dahshan-installments/releases/latest" rel="noopener">
       <span class="ic"><img src="../assets/icons/qest.png" alt="Dahshan Qest"></span>
       <div><div class="nm">Dahshan Qest</div><div class="ds">أقساطك ومصاريفك، وتنبيه قبل الميعاد.</div></div>
-      <span class="ar"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      <span class="dl">تحميل</span>
     </a>
     <a class="tile reveal" style="--c1:#F7E3B4;--c2:#E5BE5C" href="https://github.com/mohamedtayson-art/Dahshan-Zikr/releases/latest" rel="noopener">
       <span class="ic"><img src="../assets/icons/zikr.png" alt="Dahshan Zikr"></span>
       <div><div class="nm">Dahshan Zikr</div><div class="ds">دعاء وورد ومسبحة وأذان بشاشة كاملة.</div></div>
-      <span class="ar"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      <span class="dl">تحميل</span>
     </a>
     <a class="tile reveal" style="--c1:#FFC9D6;--c2:#FF7E9C" href="https://github.com/mohamedtayson-art/Dahshan-Player-Downloads/releases/latest" rel="noopener">
       <span class="ic"><img src="../assets/icons/player.png" alt="Dahshan Player"></span>
       <div><div class="nm">Dahshan Player</div><div class="ds">مشغّل لكل الصيغ، مع روابط M3U و Xtream.</div></div>
-      <span class="ar"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      <span class="dl">تحميل</span>
     </a>
   </div>
 </section>
@@ -238,7 +237,7 @@
   <h2>الصفحات والتواصل</h2>
   <div class="links">
     <a class="link" href="https://www.facebook.com/people/Dahshan-App/61597246317533/" rel="noopener"><span class="dot"></span><b>Dahshan Apps على Facebook</b><small>facebook.com</small></a>
-    <a class="link" href="https://github.com/mohamedtayson-art" rel="noopener"><span class="dot"></span><b>حسابي على GitHub</b><small>github.com/mohamedtayson-art</small></a>
+    <a class="link" href="https://github.com/mohamedtayson-art" rel="noopener"><span class="dot"></span><b>حسابي على GitHub</b><small>github.com</small></a>
     <a class="link" href="https://mohamedgehad.it-plus.site/" rel="noopener"><span class="dot"></span><b>صفحة التحميل</b><small>mohamedgehad.it-plus.site</small></a>
     <a class="link" href="mailto:MohamedGihad@proton.me"><span class="dot"></span><b>للأسئلة والاقتراحات</b><small>MohamedGihad@proton.me</small></a>
   </div>

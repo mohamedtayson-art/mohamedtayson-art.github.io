@@ -1,9 +1,9 @@
 /* Dahshan Apps - shared theme switcher, memory and video behaviour */
 (function () {
   var root = document.documentElement;
-  var cur = root.getAttribute('data-theme') || 'c';
+  var cur = root.getAttribute('data-theme') || 'a';
   var base = root.getAttribute('data-root') || '';
-  var MAP = { a: base + 'a/', b: base + 'b/', c: base };
+  var MAP = { a: base, b: base + 'b/', c: base + 'c/' };
   var LABEL = { a: 'حديث', b: 'هادئ', c: 'جسور' };
   var KEY = 'dahshan-theme';
 

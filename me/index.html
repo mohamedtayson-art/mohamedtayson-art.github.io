@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محمد جهاد · تطبيقات دهشان</title>
+<meta name="description" content="محمد جهاد، مطوّر تطبيقات Dahshan. كل تطبيقاتي في مكان واحد: Dahshan Load، Dahshan Net، Dahshan Qest، Dahshan Zikr، Dahshan Player، وDahshan Load for Windows.">
+<meta name="theme-color" content="#FCF6F1">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="stylesheet" href="fonts/noto.css">
+<style>
+  :root{
+    --cream:#FCF6F1;
+    --card:#FFFDFA;
+    --bar:#F4E9DE;
+    --line:#EBDFD2;
+    --ink:#1B1917;
+    --muted:#8B7D6E;
+    --orange:#D97B2E;
+    --orange-soft:#F7E7D8;
+    --navy:#0E1C46;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background-color:var(--cream);
+    background-image:radial-gradient(120% 55% at 50% 0%, #FFF5EA 0%, rgba(255,245,234,0) 60%);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    padding:18px 16px 40px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* brand strip */
+  .brandbar{display:flex;align-items:center;gap:9px;justify-content:center;margin:2px 0 16px}
+  .brandbar img{width:24px;height:24px;border-radius:7px}
+  .brandbar span{
+    font-family:system-ui,"Segoe UI",sans-serif;font-size:12.5px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted)
+  }
+
+  /* hero */
+  .hero{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:26px 20px 24px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(43,31,18,.06),0 2px 5px rgba(43,31,18,.04);
+  }
+  .avatar{
+    width:104px;height:104px;border-radius:50%;
+    object-fit:cover;display:block;margin:0 auto 14px;
+    border:4px solid #fff;
+    box-shadow:0 0 0 1px var(--line),0 8px 20px rgba(43,31,18,.14);
+  }
+  h1{font-size:27px;font-weight:700;line-height:1.35;letter-spacing:-.2px}
+  .latin{
+    font-family:system-ui,"Segoe UI",sans-serif;
+    font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);margin:5px 0 12px
+  }
+  .tagline{font-size:14.5px;line-height:1.95;color:#4A4038;max-width:34ch;margin:0 auto}
+  .tagline b{font-weight:700;color:var(--ink)}
+  .tagline .lat{font-family:system-ui,"Segoe UI",sans-serif;font-weight:600;letter-spacing:.02em}
+
+  /* section head */
+  .sec{margin-top:30px}
+  .sec-head{display:flex;align-items:center;gap:10px;margin:0 4px 14px}
+  .sec-head h2{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .sec-head .rule{flex:1;height:1px;background:var(--line)}
+
+  /* app cards */
+  .apps{display:flex;flex-direction:column;gap:11px}
+  .app{
+    display:flex;align-items:center;gap:13px;
+    background:var(--card);border:1px solid var(--line);border-radius:19px;
+    padding:13px 16px;text-decoration:none;color:inherit;
+    box-shadow:0 6px 16px rgba(43,31,18,.05);
+  }
+  .app:active{transform:scale(.994)}
+  .app img{width:52px;height:52px;border-radius:14px;flex:0 0 52px;background:var(--cream);
+    box-shadow:0 0 0 1px #E7D9C9,0 3px 8px rgba(43,31,18,.10)}
+  .app-txt{flex:1;min-width:0}
+  .app-name{
+    font-family:system-ui,"Segoe UI",sans-serif;font-size:15.5px;font-weight:700;
+    letter-spacing:-.1px;line-height:1.35;display:flex;align-items:center;gap:7px;flex-wrap:wrap
+  }
+  .plat{
+    font-family:"Noto Sans Arabic",sans-serif;font-size:10.5px;font-weight:600;
+    color:var(--muted);background:var(--bar);border-radius:6px;padding:1px 7px;letter-spacing:0
+  }
+  .app-desc{font-size:12.8px;line-height:1.7;color:var(--muted);margin-top:2px}
+  .cta{
+    flex:0 0 auto;display:flex;align-items:center;gap:4px;margin-inline-start:auto;
+    background:var(--orange-soft);color:#B9601B;
+    font-size:12px;font-weight:700;border-radius:999px;padding:7px 11px;
+  }
+  .cta svg{width:13px;height:13px;stroke:#B9601B;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* links */
+  .links{display:flex;flex-direction:column;gap:10px}
+  .link{
+    display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px 14px;
+    box-shadow:0 5px 14px rgba(43,31,18,.045);
+  }
+  .ico{
+    flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--bar);
+    display:flex;align-items:center;justify-content:center
+  }
+  .ico svg{width:19px;height:19px;stroke:#7A6450;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .link-txt{flex:1;min-width:0}
+  .link-title{font-size:14.5px;font-weight:700;line-height:1.4}
+  .link-sub{
+    font-family:system-ui,"Segoe UI",sans-serif;font-size:11.5px;color:var(--muted);
+    direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em
+  }
+  .chev{flex:0 0 auto;width:16px;height:16px;stroke:#C3B2A0;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  footer{margin-top:32px;text-align:center;color:var(--muted);font-size:11.5px;line-height:2}
+  footer .lat{font-family:system-ui,"Segoe UI",sans-serif;direction:ltr;display:inline-block;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brandbar">
+    <img src="assets/logo.png" alt="">
+    <span>Dahshan Apps</span>
+  </div>
+
+  <header class="hero">
+    <img class="avatar" src="assets/me.jpg" alt="محمد جهاد">
+    <h1>محمد جهاد</h1>
+    <div class="latin">Mohamed Gihad</div>
+    <p class="tagline">
+      ببرمج تطبيقات <b class="lat">Dahshan</b> بنفسي: تطبيقات أندرويد وويندوز
+      بتحل مشاكل حقيقية، وكلها <b>مجانية</b> وبتتحمّل مباشرة من غير أي تعقيد.
+    </p>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><h2>تطبيقاتي</h2><div class="rule"></div></div>
+    <div class="apps">
+
+      <a class="app" href="https://github.com/mohamedtayson-art/Dahshan-Router/releases/latest" rel="noopener">
+        <img src="assets/icons/net.png" alt="Dahshan Net">
+        <div class="app-txt">
+          <div class="app-name"><span dir="ltr">Dahshan Net</span><span class="plat">أندرويد</span></div>
+          <div class="app-desc">شوف الأجهزة على الواي فاي، وأوقف أي جهاز.</div>
+        </div>
+        <span class="cta">تحميل<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      </a>
+
+      <a class="app" href="https://github.com/mohamedtayson-art/Dahshan-Downloader/releases/latest" rel="noopener">
+        <img src="assets/icons/load.png" alt="Dahshan Load">
+        <div class="app-txt">
+          <div class="app-name"><span dir="ltr">Dahshan Load</span><span class="plat">أندرويد</span></div>
+          <div class="app-desc">تحميل من أي موقع، وأكتر من ملف في نفس الوقت.</div>
+        </div>
+        <span class="cta">تحميل<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      </a>
+
+      <a class="app" href="https://github.com/mohamedtayson-art/Dahshan-Load-Windows-Downloads/releases/latest" rel="noopener">
+        <img src="assets/icons/windows.png" alt="Dahshan Load for Windows">
+        <div class="app-txt">
+          <div class="app-name"><span dir="ltr">Dahshan Load for Windows</span><span class="plat">ويندوز</span></div>
+          <div class="app-desc">تحميل للويندوز على طريقة IDM، مع إضافة للمتصفح.</div>
+        </div>
+        <span class="cta">تحميل<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      </a>
+
+      <a class="app" href="https://github.com/mohamedtayson-art/dahshan-installments/releases/latest" rel="noopener">
+        <img src="assets/icons/qest.png" alt="Dahshan Qest">
+        <div class="app-txt">
+          <div class="app-name"><span dir="ltr">Dahshan Qest</span><span class="plat">أندرويد</span></div>
+          <div class="app-desc">أقساطك ومصاريفك، وتنبيه قبل الميعاد.</div>
+        </div>
+        <span class="cta">تحميل<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      </a>
+
+      <a class="app" href="https://github.com/mohamedtayson-art/Dahshan-Zikr/releases/latest" rel="noopener">
+        <img src="assets/icons/zikr.png" alt="Dahshan Zikr">
+        <div class="app-txt">
+          <div class="app-name"><span dir="ltr">Dahshan Zikr</span><span class="plat">أندرويد</span></div>
+          <div class="app-desc">دعاء وورد ومسبحة وأذان بشاشة كاملة.</div>
+        </div>
+        <span class="cta">تحميل<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      </a>
+
+      <a class="app" href="https://github.com/mohamedtayson-art/Dahshan-Player-Downloads/releases/latest" rel="noopener">
+        <img src="assets/icons/player.png" alt="Dahshan Player">
+        <div class="app-txt">
+          <div class="app-name"><span dir="ltr">Dahshan Player</span><span class="plat">أندرويد</span></div>
+          <div class="app-desc">مشغّل لكل الصيغ، مع روابط M3U و Xtream.</div>
+        </div>
+        <span class="cta">تحميل<svg viewBox="0 0 24 24"><path d="M12 4v12M6 11l6 6 6-6"/></svg></span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>صفحاتي والتواصل</h2><div class="rule"></div></div>
+    <div class="links">
+
+      <a class="link" href="https://www.facebook.com/people/Dahshan-App/61597246317533/" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M15 3h-2.6A4.4 4.4 0 0 0 8 7.4V10H5.6v3.2H8V21h3.4v-7.8h2.9l.5-3.2h-3.4V7.6c0-.8.5-1.4 1.5-1.4H15z"/></svg></span>
+        <span class="link-txt">
+          <span class="link-title">صفحة دهشان أبس على فيسبوك</span>
+          <span class="link-sub">Dahshan Apps</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://github.com/mohamedtayson-art" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></span>
+        <span class="link-txt">
+          <span class="link-title">حسابي على جيت هاب</span>
+          <span class="link-sub">github.com/mohamedtayson-art</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+      </a>
+
+      <a class="link" href="https://mohamedgehad.it-plus.site/" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 2.4 14.6 0 17-2.4-2.4-2.4-14.6 0-17z"/></svg></span>
+        <span class="link-txt">
+          <span class="link-title">صفحة التحميل</span>
+          <span class="link-sub">mohamedgehad.it-plus.site</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+      </a>
+
+      <a class="link" href="mailto:MohamedGihad@proton.me">
+        <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span>
+        <span class="link-txt">
+          <span class="link-title">للأسئلة والاقتراحات</span>
+          <span class="link-sub">MohamedGihad@proton.me</span>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg>
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="lat">© 2026 Mohamed Gihad</span> · كل الحقوق محفوظة</div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -64,6 +64,16 @@
     color:#fff;
   }
   .hero .sub{margin:0;color:#E9EDF7;font-size:15px;font-weight:400}
+  /* ---------- profile button ---------- */
+  .mebtn{
+    display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+    margin:18px auto 0;max-width:290px;padding:11px 18px;border-radius:999px;
+    color:#E9EDF7;font-size:15px;font-weight:700;
+    background:rgba(255,255,255,.06);border:1px solid rgba(233,237,247,.28);
+    transition:border-color .18s,background .18s,transform .18s;
+  }
+  .mebtn:hover,.mebtn:focus-visible{border-color:var(--orange);background:rgba(245,108,27,.14);transform:translateY(-2px)}
+  .mebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   /* ---------- cards ---------- */
   .grid{display:grid;gap:16px;margin:22px 0 0}
   @media (min-width:820px){
@@ -142,6 +152,7 @@
     <div class="brand"><span class="dchip">D</span><span class="word">Dahshan <em>Apps</em></span></div>
     <h1>خمس تطبيقات عملتها بنفسي، وكلها مجانية</h1>
     <p class="sub">اختار اللي يناسبك وحمّله من هنا. كل زر بيجيب آخر إصدار لوحده.</p>
+    <a class="mebtn" href="me/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0"/></svg>تعرّف على المطوّر</a>
   </div>
 </header>
 
